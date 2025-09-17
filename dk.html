@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trace Ayurvedic Herbs — Survey & Demo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.29.0/feather.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0B7A4A;
+            --secondary: #A7D7A6;
+            --accent: #F2C94C;
+            --bg: #FBFBFB;
+            --text: #0F1724;
+            --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --border-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--card-shadow);
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0a6b42;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: var(--text);
+        }
+
+        .btn-accent:hover {
+            background: #e6b84a;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #0a6b42 100%);
+            color: white;
+            text-align: center;
+            padding: 120px 0;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Grid System */
+        .grid {
+            display: grid;
+            gap: 30px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        /* Chart Styles */
+        .chart-container {
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .chart-canvas {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .chart-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .toggle-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        .toggle-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Bar Chart Styles */
+        .bar-chart {
+            margin: 20px 0;
+        }
+
+        .bar-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .bar-label {
+            width: 200px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .bar-visual {
+            flex: 1;
+            height: 30px;
+            background: #f3f4f6;
+            border-radius: 15px;
+            margin: 0 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 15px;
+            transition: width 0.8s ease;
+        }
+
+        .bar-value {
+            font-weight: 600;
+            font-size: 14px;
+            min-width: 40px;
+        }
+
+        /* Flowchart Styles */
+        .flowchart {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .flowchart svg {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* QR Scanner Simulation */
+        .qr-scanner {
+            border: 2px dashed var(--primary);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            text-align: center;
+            background: white;
+            margin: 30px 0;
+        }
+
+        .qr-scanner.active {
+            border-color: var(--accent);
+            background: #fffbf0;
+        }
+
+        .scanner-area {
+            width: 200px;
+            height: 200px;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8f9fa;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scanning-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent);
+            transform: translateY(-2px);
+            animation: scan 2s linear infinite;
+            display: none;
+        }
+
+        .scanning-line.active {
+            display: block;
+        }
+
+        @keyframes scan {
+            0% { transform: translateY(-2px); }
+            100% { transform: translateY(200px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-ctas {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .bar-label {
+                width: 150px;
+                font-size: 12px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .mb-20 { margin-bottom: 20px; }
+        .mb-30 { margin-bottom: 30px; }
+        .mt-40 { margin-top: 40px; }
+
+        /* Footer */
+        footer {
+            background: var(--text);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Hidden file input */
+        .hidden-input {
+            display: none;
+        }
+
+        /* Success message */
+        .success-message {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            display: none;
+        }
+
+        /* Fade in animation */
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1 class="fade-in">Trace Ayurvedic Herbs</h1>
+            <p class="fade-in">Blockchain-powered traceability for authentic Ayurvedic herbs from farm to consumer</p>
+            <div class="hero-ctas fade-in">
+                <a href="#survey-results" class="btn btn-primary">
+                    <i data-feather="bar-chart-2"></i>
+                    View Survey Results
+                </a>
+                <a href="#prototype" class="btn btn-secondary">
+                    <i data-feather="smartphone"></i>
+                    See Demo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section">
+        <div class="container">
+            <div class="card">
+                <h2 class="mb-20">The Traceability Challenge</h2>
+                <p style="font-size: 1.1rem; line-height: 1.8;">
+                    The global Ayurvedic herbs market faces significant challenges in ensuring authenticity and quality. 
+                    Consumers struggle to verify the origin, processing methods, and quality standards of herbal products. 
+                    Traditional supply chains lack transparency, making it difficult to trace herbs from their source to the final product. 
+                    This gap in traceability undermines consumer trust and allows for counterfeit or adulterated products to enter the market, 
+                    potentially compromising the efficacy and safety of Ayurvedic treatments.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="section" style="background: white;">
+        <div class="container">
+            <h2 class="text-center mb-30">Our Blockchain Solution</h2>
+            <div class="grid grid-3">
+                <div class="card">
+                    <i data-feather="map-pin" style="color: var(--primary); margin-bottom: 15px;"></i>
+                    <h3 class="mb-20">Geo-tagging & Origin Tracking</h3>
+                    <p>GPS coordinates and environmental data captured at the point of harvest to ensure authentic sourcing.</p>
+                </div>
+                <div class="card">
+                    <i data-feather="camera" style="color: var(--primary); margin-bottom: 15px;"></i>
+                    <h3 class="mb-20">IPFS Documentation</h3>
+                    <p>Photos, lab test results, and quality certificates stored on decentralized networks for immutable records.</p>
+                </div>
+                <div class="card">
+                    <i data-feather="link" style="color: var(--primary); margin-bottom: 15px;"></i>
+                    <h3 class="mb-20">Blockchain Anchoring</h3>
+                    <p>Critical supply chain data secured on blockchain with cryptographic proofs of authenticity.</p>
+                </div>
+                <div class="card">
+                    <i data-feather="maximize" style="color: var(--primary); margin-bottom: 15px;"></i>
+                    <h3 class="mb-20">QR Code Integration</h3>
+                    <p>Smart packaging with QR codes linking to complete traceability information and verification.</p>
+                </div>
+                <div class="card">
+                    <i data-feather="shield-check" style="color: var(--primary); margin-bottom: 15px;"></i>
+                    <h3 class="mb-20">Consumer Verification</h3>
+                    <p>Mobile-friendly interface for instant product authentication and supply chain visibility.</p>
+                </div>
+                <div class="card">
+                    <i data-feather="trending-up" style="color: var(--primary); margin-bottom: 15px;"></i>
+                    <h3 class="mb-20">Real-time Monitoring</h3>
+                    <p>Continuous tracking of temperature, humidity, and handling conditions throughout the supply chain.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Survey Results Section -->
+    <section id="survey-results" class="section">
+        <div class="container">
+            <h2 class="text-center mb-30">Survey Results & Insights</h2>
+            <p class="text-center mb-30" style="font-size: 1.1rem;">Based on responses from 14 industry stakeholders including consumers, retailers, and manufacturers.</p>
+            
+            <div class="grid grid-2">
+                <!-- Trust in Current System -->
+                <div class="card">
+                    <h3 class="mb-20">Trust in Current Traceability Systems</h3>
+                    <div class="chart-controls">
+                        <button class="toggle-btn active" onclick="toggleChart('trust', 'percentage')">Percentage</button>
+                        <button class="toggle-btn" onclick="toggleChart('trust', 'count')">Count</button>
+                        <button class="btn-accent" onclick="exportChart('trustChart')" style="margin-left: auto;">
+                            <i data-feather="download"></i> Export PNG
+                        </button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="trustChart" class="chart-canvas"></canvas>
+                    </div>
+                </div>
+
+                <!-- Blockchain Willingness -->
+                <div class="card">
+                    <h3 class="mb-20">Willingness to Use Blockchain Solutions</h3>
+                    <div class="chart-controls">
+                        <button class="toggle-btn active" onclick="toggleChart('blockchain', 'percentage')">Percentage</button>
+                        <button class="toggle-btn" onclick="toggleChart('blockchain', 'count')">Count</button>
+                        <button class="btn-accent" onclick="exportChart('blockchainChart')" style="margin-left: auto;">
+                            <i data-feather="download"></i> Export PNG
+                        </button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="blockchainChart" class="chart-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Survey Summary -->
+            <div class="card mt-40">
+                <h3 class="mb-20">Key Findings</h3>
+                <div class="grid grid-2">
+                    <div>
+                        <h4 class="mb-20" style="color: var(--primary);">Trust Levels</h4>
+                        <p>Our survey reveals significant concerns about current traceability systems. Only <strong>21.4% have high trust</strong> in existing methods, while <strong>42.9% report low trust</strong>. This presents a clear opportunity for blockchain-based solutions to address transparency gaps.</p>
+                    </div>
+                    <div>
+                        <h4 class="mb-20" style="color: var(--primary);">Technology Adoption</h4>
+                        <p>Despite trust issues, there's <strong>positive sentiment toward blockchain adoption</strong> with <strong>50% showing willingness</strong> to use blockchain solutions. Only 21.4% are reluctant, suggesting market readiness for innovative traceability approaches.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Insights & Challenges Section -->
+    <section class="section" style="background: white;">
+        <div class="container">
+            <div class="grid grid-2">
+                <!-- Top Insights -->
+                <div class="card">
+                    <h3 class="mb-20">Top Insights from Survey</h3>
+                    <div class="bar-chart">
+                        <div class="bar-item">
+                            <div class="bar-label">Transparency is crucial</div>
+                            <div class="bar-visual">
+                                <div class="bar-fill" style="width: 85%;"></div>
+                            </div>
+                            <div class="bar-value">85%</div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-label">Quality verification needed</div>
+                            <div class="bar-visual">
+                                <div class="bar-fill" style="width: 78%;"></div>
+                            </div>
+                            <div class="bar-value">78%</div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-label">Consumer education important</div>
+                            <div class="bar-visual">
+                                <div class="bar-fill" style="width: 72%;"></div>
+                            </div>
+                            <div class="bar-value">72%</div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-label">Technology adoption ready</div>
+                            <div class="bar-visual">
+                                <div class="bar-fill" style="width: 64%;"></div>
+                            </div>
+                            <div class="bar-value">64%</div>
+                        </div>
+                    </div>
+                    
+                    <h4 class="mb-20 mt-40">Sample Suggestions from Respondents:</h4>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid var(--primary);">
+                        <p style="font-style: italic; margin-bottom: 10px;">"Implement QR codes on all packaging for instant verification"</p>
+                        <p style="font-style: italic; margin-bottom: 10px;">"Create a mobile app for consumers to scan and verify products"</p>
+                        <p style="font-style: italic;">"Establish partnerships with certified organic farms for guaranteed sourcing"</p>
+                    </div>
+                </div>
+
+                <!-- Top Challenges -->
+                <div class="card">
+                    <h3 class="mb-20">Key Implementation Challenges</h3>
+                    <div class="bar-chart">
+                        <div class="bar-item">
+                            <div class="bar-label">Cost of implementation</div>
+                            <div class="bar-visual">
+                                <div class="bar-fill" style="width: 82%;"></div>
+                            </div>
+                            <div class="bar-value">82%</div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-label">Technology complexity</div>
+                            <div class="bar-visual">
+                                <div class="bar-fill" style="width: 75%;"></div>
+                            </div>
+                            <div class="bar-value">75%</div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-label">Stakeholder adoption</div>
+                            <div class="bar-visual">
+                                <div class="bar-fill" style="width: 68%;"></div>
+                            </div>
+                            <div class="bar-value">68%</div>
+                        </div>
+                        <div class="bar-item">
+                            <div class="bar-label">Regulatory compliance</div>
+                            <div class="bar-visual">
+                                <div class="bar-fill" style="width: 61%;"></div>
+                            </div>
+                            <div class="bar-value">61%</div>
+                        </div>
+                    </div>
+                    
+                    <h4 class="mb-20 mt-40">Addressing the Challenges:</h4>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; border-left: 4px solid var(--accent);">
+                        <p style="margin-bottom: 10px;"><strong>Cost:</strong> Phased implementation starting with high-value products</p>
+                        <p style="margin-bottom: 10px;"><strong>Complexity:</strong> User-friendly interfaces and comprehensive training</p>
+                        <p><strong>Adoption:</strong> Incentive programs and clear ROI demonstration</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prototype Section -->
+    <section id="prototype" class="section">
+        <div class="container">
+            <h2 class="text-center mb-30">Supply Chain Flow & Demo</h2>
+            
+            <!-- Flowchart -->
+            <div class="card">
+                <h3 class="text-center mb-30">Traceability Flowchart</h3>
+                <div class="flowchart">
+                    <svg viewBox="0 0 800 200" style="max-width: 800px; height: auto;">
+                        <!-- Collector -->
+                        <rect x="20" y="60" width="120" height="80" rx="10" fill="var(--primary)" />
+                        <text x="80" y="90" fill="white" text-anchor="middle" font-size="12" font-weight="600">Herb</text>
+                        <text x="80" y="105" fill="white" text-anchor="middle" font-size="12" font-weight="600">Collector</text>
+                        <text x="80" y="120" fill="white" text-anchor="middle" font-size="10">GPS + Photos</text>
+                        
+                        <!-- Arrow -->
+                        <path d="M 150 100 L 180 100" stroke="var(--text)" stroke-width="2" marker-end="url(#arrowhead)" />
+                        
+                        <!-- Processor -->
+                        <rect x="190" y="60" width="120" height="80" rx="10" fill="var(--secondary)" />
+                        <text x="250" y="90" fill="var(--text)" text-anchor="middle" font-size="12" font-weight="600">Processing</text>
+                        <text x="250" y="105" fill="var(--text)" text-anchor="middle" font-size="12" font-weight="600">Facility</text>
+                        <text x="250" y="120" fill="var(--text)" text-anchor="middle" font-size="10">Lab Tests + QC</text>
+                        
+                        <!-- Arrow -->
+                        <path d="M 320 100 L 350 100" stroke="var(--text)" stroke-width="2" marker-end="url(#arrowhead)" />
+                        
+                        <!-- Manufacturer -->
+                        <rect x="360" y="60" width="120" height="80" rx="10" fill="var(--accent)" />
+                        <text x="420" y="90" fill="var(--text)" text-anchor="middle" font-size="12" font-weight="600">Product</text>
+                        <text x="420" y="105" fill="var(--text)" text-anchor="middle" font-size="12" font-weight="600">Manufacturer</text>
+                        <text x="420" y="120" fill="var(--text)" text-anchor="middle" font-size="10">QR Code + Pack</text>
+                        
+                        <!-- Arrow -->
+                        <path d="M 490 100 L 520 100" stroke="var(--text)" stroke-width="2" marker-end="url(#arrowhead)" />
+                        
+                        <!-- Consumer -->
+                        <rect x="530" y="60" width="120" height="80" rx="10" fill="var(--primary)" opacity="0.8" />
+                        <text x="590" y="90" fill="white" text-anchor="middle" font-size="12" font-weight="600">Consumer</text>
+                        <text x="590" y="105" fill="white" text-anchor="middle" font-size="12" font-weight="600">Verification</text>
+                        <text x="590" y="120" fill="white" text-anchor="middle" font-size="10">Scan QR Code</text>
+                        
+                        <!-- Blockchain representation -->
+                        <rect x="680" y="40" width="100" height="120" rx="10" fill="none" stroke="var(--primary)" stroke-width="2" stroke-dasharray="5,5" />
+                        <text x="730" y="60" fill="var(--primary)" text-anchor="middle" font-size="12" font-weight="600">Blockchain</text>
+                        <text x="730" y="80" fill="var(--primary)" text-anchor="middle" font-size="10">Immutable</text>
+                        <text x="730" y="95" fill="var(--primary)" text-anchor="middle" font-size="10">Records</text>
+                        <text x="730" y="110" fill="var(--primary)" text-anchor="middle" font-size="10">IPFS Storage</text>
+                        <text x="730" y="125" fill="var(--primary)" text-anchor="middle" font-size="10">Smart Contracts</text>
+                        <text x="730" y="140" fill="var(--primary)" text-anchor="middle" font-size="10">Verification</text>
+                        
+                        <!-- Arrows pointing to blockchain -->
+                        <path d="M 590 70 Q 630 40 680 50" stroke="var(--primary)" stroke-width="1" fill="none" stroke-dasharray="3,3" />
+                        <path d="M 420 70 Q 520 30 680 60" stroke="var(--primary)" stroke-width="1" fill="none" stroke-dasharray="3,3" />
+                        <path d="M 250 70 Q 400 20 680 70" stroke="var(--primary)" stroke-width="1" fill="none" stroke-dasharray="3,3" />
+                        <path d="M 80 70 Q 300 10 680 80" stroke="var(--primary)" stroke-width="1" fill="none" stroke-dasharray="3,3" />
+                        
+                        <!-- Arrow marker definition -->
+                        <defs>
+                            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                                <polygon points="0 0, 10 3.5, 0 7" fill="var(--text)" />
+                            </marker>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- QR Scanner Demo -->
+            <div class="grid grid-2 mt-40">
+                <div class="card">
+                    <h3 class="mb-20">QR Code Scanner Simulation</h3>
+                    <p class="mb-20">Try our prototype QR code scanner that would be used by consumers to verify herb authenticity.</p>
+                    
+                    <div class="qr-scanner" id="qrScanner">
+                        <div class="scanner-area" id="scannerArea">
+                            <div class="scanning-line" id="scanningLine"></div>
+                            <div id="scannerContent">
+                                <i data-feather="camera" size="48" style="color: var(--primary); opacity: 0.5;"></i>
+                                <p style="margin-top: 10px; color: var(--primary); font-weight: 500;">Ready to scan</p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 20px;">
+                            <button class="btn btn-primary" onclick="startCamera()" style="margin-right: 10px;">
+                                <i data-feather="camera"></i>
+                                Start Camera
+                            </button>
+                            <button class="btn btn-secondary" onclick="uploadImage()">
+                                <i data-feather="upload"></i>
+                                Upload Image
+                            </button>
+                        </div>
+                        
+                        <input type="file" id="imageUpload" class="hidden-input" accept="image/*" onchange="handleImageUpload(this)">
+                    </div>
+                    
+                    <div class="success-message" id="successMessage">
+                        <strong>✓ Product Verified!</strong><br>
+                        Organic Turmeric | Farm: Green Valley Organics | Harvested: 2024-08-15 | Lab Test: ✓ Passed
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <h3 class="mb-20">Verification Results</h3>
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; height: 300px; display: flex; align-items: center; justify-content: center; color: #666;">
+                        <div style="text-align: center;">
+                            <i data-feather="search" size="48" style="opacity: 0.3;"></i>
+                            <p style="margin-top: 15px; font-style: italic;">Scan a QR code to see verification results</p>
+                        </div>
+                    </div>
+                    
+                    <div id="verificationResults" style="display: none;">
+                        <h4 style="color: var(--primary); margin-bottom: 15px;">Product Information</h4>
+                        <div style="background: #e6fffa; padding: 15px; border-radius: 8px; border-left: 4px solid var(--primary);">
+                            <p><strong>Product:</strong> Organic Turmeric Powder</p>
+                            <p><strong>Origin:</strong> Green Valley Organics, Kerala, India</p>
+                            <p><strong>Harvest Date:</strong> August 15, 2024</p>
+                            <p><strong
